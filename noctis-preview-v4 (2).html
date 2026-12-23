@@ -4383,10 +4383,49 @@ const css=document.createElement('style');css.textContent=`
 @keyframes prG{0%{transform:translate(-7px,3px);}50%{transform:translate(6px,-4px) skewX(6deg);filter:invert(1)}100%{transform:none}}
 @media(prefers-reduced-motion:reduce){#pro,#pro.gl,#pro.hurt{animation:none}}`;document.head.appendChild(css);
 css.textContent+=`#pro .mon{position:relative;width:min(340px,92vw);height:270px}#pro .mon::before{content:"";position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,#ff002caa,#3a0010 45%,transparent 70%);animation:prH 1.3s infinite}
-#pro .mon canvas{position:absolute;inset:0;width:100%;height:100%;filter:brightness(.55) drop-shadow(0 0 14px #ff1e3c)}#pro .mc{width:110px;height:120px}
+#pro .morgrath-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 18px #ff1739)}
+#pro .morgrath-body{transform-origin:50% 80%;animation:morgrathFloat 3s ease-in-out infinite}
+#pro .morgrath-blade{transform-origin:245px 116px;animation:morgrathBlade 2.8s ease-in-out infinite}
+#pro .morgrath-rune{animation:morgrathRune 4s linear infinite;transform-origin:160px 150px}
+@keyframes morgrathFloat{50%{transform:translateY(-8px) scale(1.015)}}
+@keyframes morgrathBlade{50%{transform:rotate(-5deg);filter:brightness(1.7)}}
+@keyframes morgrathRune{to{transform:rotate(360deg)}}
+#pro .mc{width:110px;height:120px}
 #pro .hp{width:min(300px,90vw);height:10px;border:1px solid #fff5;text-align:left}#pro .hp i{display:block;height:100%;width:100%;background:#46f0a0;transition:width .5s}
 #pro .cut{position:absolute;left:-20%;right:-20%;top:55%;height:6px;background:#fff;box-shadow:0 0 30px 10px #ff1e3c;transform:rotate(-28deg);animation:prC .6s forwards}@keyframes prC{0%{transform:rotate(-28deg) scaleX(0)}40%{opacity:1}100%{transform:rotate(-28deg) scaleX(1);opacity:0}}
 #pro.dim{filter:brightness(.35) saturate(0);transition:filter 3s}#pro.memo{background:radial-gradient(circle,#5a4526,#000 75%)}#pro .ln{font-size:17px;line-height:1.7;max-width:320px;animation:prF 1.4s}@keyframes prF{from{opacity:0;filter:blur(6px)}}`;
+css.textContent+=`
+#pro .comic{position:relative;width:min(520px,100%);height:min(68vh,620px);min-height:350px;overflow:hidden;border:2px solid #e8dfd0;background:#090a11;box-shadow:0 0 32px #000;animation:comicIn .55s cubic-bezier(.2,1.2,.3,1)}
+#pro .comic-scene{position:absolute;inset:0 0 30%;overflow:hidden;background:radial-gradient(ellipse at 50% 66%,#54121b,#101019 58%,#030409)}
+#pro .comic-scene::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#05050a44 0 52%,#030409 100%);z-index:2}
+#pro .comic-scene::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#fff0 0 3px,#fff1 4px);opacity:.2;mix-blend-mode:screen;z-index:3}
+#pro .comic-scene.rift{background:radial-gradient(ellipse at 50% 64%,#8d1523,#200b16 48%,#030409 78%)}
+#pro .comic-scene.rift .tear{position:absolute;left:48%;top:-8%;width:9%;height:92%;background:#ff1e3c;clip-path:polygon(47% 0,66% 19%,40% 32%,70% 48%,44% 64%,61% 78%,35% 100%,46% 70%,27% 53%,55% 40%,33% 24%);filter:drop-shadow(0 0 18px #ff1739);animation:tearPulse 1s steps(2) infinite}
+#pro .comic-scene.city{background:linear-gradient(#050913 10%,#1a111d 65%,#390b14)}
+#pro .comic-scene.city .buildings{position:absolute;inset:22% 0 0;background:linear-gradient(90deg,transparent 4%,#090a11 4% 13%,transparent 13% 17%,#0c0d16 17% 30%,transparent 30% 34%,#080a12 34% 50%,transparent 50% 55%,#0d0e17 55% 70%,transparent 70% 76%,#090a11 76% 93%,transparent 93%)}
+#pro .comic-scene.city .buildings::after{content:"";position:absolute;inset:10% 0 0;background:repeating-linear-gradient(90deg,transparent 0 17px,#ff234422 18px 20px)}
+#pro .comic-scene.stairs{background:radial-gradient(ellipse at 52% 56%,#49131e,#10101a 52%,#030409)}
+#pro .comic-scene.stairs .steps{position:absolute;inset:25% -10% 0;background:repeating-linear-gradient(0deg,#080910 0 15px,#40333b 16px 18px);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+#pro .comic-scene .figure{position:absolute;z-index:1;bottom:-2%;left:50%;width:105px;height:205px;transform:translateX(-50%);background:linear-gradient(90deg,#030309,#11111a 50%,#030309);clip-path:polygon(37% 0,63% 0,70% 10%,68% 21%,85% 29%,91% 57%,100% 91%,77% 91%,69% 55%,67% 39%,60% 35%,63% 100%,35% 100%,39% 37%,29% 42%,20% 76%,0 75%,14% 34%,33% 23%);filter:drop-shadow(0 0 12px #ff1836);animation:comicFigure 1.8s ease-in-out infinite alternate}
+#pro .comic-scene .sfx{position:absolute;z-index:4;right:8%;top:18%;font:900 clamp(24px,7vw,46px) Orbitron,sans-serif;color:#fff;text-shadow:3px 4px #ff1739,-2px -2px #151018;transform:rotate(-9deg);animation:sfxPop .5s both}
+#pro .comic-copy{position:absolute;z-index:4;left:0;right:0;bottom:0;padding:18px 22px 24px;text-align:left;background:linear-gradient(transparent,#030409 12%)}
+#pro .comic-copy small{color:#ff5269;font:700 10px Orbitron,sans-serif;letter-spacing:.2em}
+#pro .comic-copy h2{margin:5px 0;font:900 clamp(20px,5vw,31px) Orbitron,sans-serif;letter-spacing:.05em;text-shadow:2px 2px #9d1327}
+#pro .comic-copy p{margin:0;color:#d4d0ce;font-size:15px;line-height:1.4;max-width:430px}
+#pro .comic-next{position:absolute;z-index:6;right:12px;bottom:10px;border:0;background:#0000;color:#ffb1ba;font:700 10px Orbitron,sans-serif;letter-spacing:.12em;padding:8px;cursor:pointer}
+#pro .pu-stage{position:relative;width:min(340px,90vw);height:180px;border:1px solid #bba58c;background:radial-gradient(ellipse at 50% 92%,#926737,#281912 62%,#09090d);overflow:hidden}
+#pro .pu-stage::before{content:"";position:absolute;left:8%;right:8%;bottom:22px;height:2px;background:#f3d9ac;box-shadow:0 0 12px #ffcc77}
+#pro .pu-svg{position:absolute;inset:12px 5%;width:90%;height:calc(100% - 24px);overflow:visible;filter:drop-shadow(0 4px 5px #000)}
+#pro .pu-person{transform-origin:72px 119px;transition:transform .24s cubic-bezier(.3,.7,.4,1)}
+#pro .pu-stage.down .pu-person{transform:translateY(12px)}
+#pro .pu-arms{transform-origin:78px 101px;transition:transform .24s}
+#pro .pu-stage.down .pu-arms{transform:rotate(16deg)}
+#pro .pu-count{font:900 clamp(24px,7vw,36px) Orbitron,sans-serif;color:#ffe1a3;text-shadow:0 0 12px #ff9a37}
+@keyframes comicIn{from{opacity:0;transform:scale(.94) translateY(14px)}to{opacity:1;transform:none}}
+@keyframes comicFigure{to{transform:translateX(-50%) translateY(-5px)}}
+@keyframes tearPulse{50%{filter:brightness(1.8) drop-shadow(0 0 28px #ff1739);transform:scaleX(1.4)}}
+@keyframes sfxPop{from{opacity:0;transform:scale(1.5) rotate(-9deg)}}
+@media(prefers-reduced-motion:reduce){#pro .morgrath-body,#pro .morgrath-blade,#pro .morgrath-rune,#pro .comic,#pro .comic-scene .figure,#pro .comic-scene .tear,#pro .comic-scene .sfx{animation:none}#pro .pu-person,#pro .pu-arms{transition:none}}`;
 const P=document.createElement('div');P.id='pro';document.body.appendChild(P);$('#intro').style.display='none';
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const talk=L=>new Promise(r=>{dialog(L,()=>{$('#dlg').style.zIndex='';r()});$('#dlg').style.zIndex=9500});
@@ -4394,13 +4433,18 @@ const press=(html)=>new Promise(r=>{P.insertAdjacentHTML('beforeend',html);P.que
 const type=async(el,t)=>{let skip=false;const tap=()=>skip=true;P.addEventListener('pointerdown',tap);for(let i=1;i<=t.length&&!skip;i++){el.textContent=t.slice(0,i);if(i%8===0)sfx('click');await wait(/[.?!]/.test(t[i-1])?180:28)}el.textContent=t;P.removeEventListener('pointerdown',tap)};
 const alertBox=async(title,text,btns)=>{P.innerHTML=`<div class="al"><div class="rg">!</div><h2>${title}</h2><p></p></div>`;sfx('alarm');vib([200,80,200]);await wait(300);await type(P.querySelector('p'),text);await wait(150);
   if(btns){const a=await press('<div>'+btns+'</div>');return a}await wait(1500)};
+const comicPanel=(scene,kicker,title,text,sfxText='')=>new Promise(r=>{P.innerHTML=`<section class="comic" aria-label="${title}"><div class="comic-scene ${scene}">${scene==='city'?'<div class="buildings"></div>':''}${scene==='stairs'?'<div class="steps"></div>':''}${scene==='rift'?'<i class="tear"></i>':''}<i class="figure"></i>${sfxText?`<b class="sfx">${sfxText}</b>`:''}</div><div class="comic-copy"><small>${kicker}</small><h2>${title}</h2><p>${text}</p></div><button class="comic-next" type="button">LANJUT ▸</button></section>`;
+  const b=P.querySelector('.comic-next');b.onclick=()=>r()});
 (async()=>{
   P.innerHTML='<p class="muted">Gunakan headphone untuk pengalaman terbaik</p>';await press('<button class="btn" data-a="1">KETUK UNTUK MULAI</button>');
   audioInit();if(AC.state==='suspended')AC.resume();if(!ST.set.muteBgm)setTimeout(bgmStart,500);P.innerHTML='';
-  await talk([N('Sepuluh tahun lalu langit retak. Monster keluar dari Gerbang, dan sebagian manusia bangkit menjadi Hunter.'),N('Kang Do-yun tidak termasuk. Tiga kali tes rank, tiga kali hasilnya kosong.'),D('Asal aku tidak dipecat, obat adikku masih terbeli.'),N('Saat lembur, ia menemukan lorong yang sudah dihapus dari semua peta. Ia turun sendirian.'),N('Di ujung lorong, sebuah Gerbang merah menyala. Bentuknya seperti mata yang sedang menatapnya.'),D('Gerbang? Di sini tidak pernah tercatat ada Gerbang...')]);
+  await comicPanel('rift','NOCTIS // SEPULUH TAHUN LALU','LANGIT TERBELAH','Gerbang muncul di seluruh dunia. Monster menyeberang, dan manusia mulai terbangun sebagai Hunter.','KRAK');
+  await comicPanel('city','NOCTIS // SEORANG PEMULA','TANPA RANK','Tiga kali tes. Tiga kali hasil kosong. Do-yun cuma ingin menjaga pekerjaan dan membeli obat adiknya.');
+  await comicPanel('stairs','NOCTIS // LORONG TERLUPAKAN','SATU LANGKAH LAGI','Di bawah stasiun, lorong yang tak tercatat berakhir pada Gerbang merah yang seolah menatap balik.','...!');
+  await talk([D('Asal aku tidak dipecat, obat adikku masih terbeli.'),D('Gerbang? Di sini tidak pernah tercatat ada Gerbang...')]);
   await gateCine('#ff1033','GERBANG TAK TERDAFTAR',true);
   P.className='hurt';sfx('gong');vib([400,100,400]);shake(null,true);
-  P.innerHTML='<b style="color:#ff4d6a">MORGRATH, PENJAGAL TANPA WAJAH • Lv 90</b><div class="hp"><i style="background:#ff1e3c"></i></div><div class="mon"><canvas data-rig="baran" data-flip="1"></canvas></div><canvas class="mc" data-rig="player"></canvas><div class="hp"><i id="pH"></i></div><p id="pT">Kang Do-yun • Lv 1. Tidak ada jalan kembali. Lawan!</p><div id="pA"><button class="btn" data-m="0">TEBAS</button><button class="btn" data-m="1">HINDAR</button><button class="btn gold" data-m="2">SEKUAT TENAGA</button></div>';
+  P.innerHTML='<b style="color:#ff4d6a">MORGRATH, PENJAGAL TANPA WAJAH • Lv 90</b><div class="hp"><i style="background:#ff1e3c"></i></div><div class="mon"><svg class="morgrath-svg" viewBox="0 0 320 280" role="img" aria-label="Morgrath, monster Lv 90 berwajah kosong dengan bilah raksasa dan aura merah"><defs><radialGradient id="mgAura"><stop stop-color="#ff193d" stop-opacity=".85"/><stop offset="1" stop-color="#180008" stop-opacity="0"/></radialGradient><linearGradient id="mgArmor" x1="0" x2="1"><stop stop-color="#10070d"/><stop offset=".48" stop-color="#51404a"/><stop offset="1" stop-color="#10070d"/></linearGradient><linearGradient id="mgBlade" x1="0" x2="1"><stop stop-color="#fff1e0"/><stop offset=".2" stop-color="#ff5369"/><stop offset="1" stop-color="#4a0712"/></linearGradient><filter id="mgGlow"><feGaussianBlur stdDeviation="5"/></filter></defs><ellipse cx="160" cy="228" rx="145" ry="55" fill="url(#mgAura)"/><g class="morgrath-rune" fill="none" stroke="#ff2948" opacity=".55"><ellipse cx="160" cy="151" rx="116" ry="34" stroke-dasharray="3 9"/><ellipse cx="160" cy="151" rx="92" ry="27" stroke-dasharray="2 12"/></g><g class="morgrath-body"><path d="M119 67 91 18l34 25 12-38 22 38 29-34-4 49 37-12-25 43-12 48H116l-16-48-25-37z" fill="#10070d" stroke="#64202d" stroke-width="4"/><path d="M124 59q36-29 72 0l17 29-20 24 10 70-40 43-42-43 9-71-21-22z" fill="url(#mgArmor)" stroke="#ae3447" stroke-width="3"/><path d="M130 68q29-13 59 0l-4 43q-25 18-51 0z" fill="#050407" stroke="#6b1c2a" stroke-width="3"/><path d="M159 69v39" stroke="#ff1739" stroke-width="3" filter="url(#mgGlow)"/><path d="M159 69v39" stroke="#ff5268" stroke-width="2"/><path d="M134 121l25 16 26-16M137 134l22 16 24-16M141 148l18 13 19-13M147 162l12 10 15-10" fill="none" stroke="#ff2445" stroke-width="3" opacity=".8"/><path d="M121 91 81 108 53 157l21 8 38-36M200 91l38 20 17 43-21 7-31-34" fill="none" stroke="#24151d" stroke-width="18" stroke-linejoin="round"/><path d="M53 156 37 177M250 153l12 23" stroke="#c2394c" stroke-width="7" stroke-linecap="round"/><path d="M126 176 99 224l-36 25h75l23-33 20 33h70l-38-27-17-47z" fill="#120a11" stroke="#6c2633" stroke-width="3"/><path d="M133 210l-19 23m78-23 23 23" stroke="#d3354d" stroke-width="3"/><g class="morgrath-blade"><path d="M238 112 277 72l-3 89-18 25-8-30z" fill="url(#mgBlade)" stroke="#ffd4d8" stroke-width="2"/><path d="m254 174 23 4-5 9-22-3" fill="#8f2638"/><path d="m270 77 9-20 4 25" fill="#ff435c"/></g></g><path d="M160 214v32M40 195l-9 12m249-16 9 10" stroke="#ff2846" stroke-width="2" opacity=".7"/></svg></div><canvas class="mc" data-rig="player"></canvas><div class="hp"><i id="pH"></i></div><p id="pT">Kang Do-yun • Lv 1. Tidak ada jalan kembali. Lawan!</p><div id="pA"><button class="btn" data-m="0">TEBAS</button><button class="btn" data-m="1">HINDAR</button><button class="btn gold" data-m="2">SEKUAT TENAGA</button></div>';
   RIG.scan(P);
   await new Promise(r=>{let n=0,busy=false;const hp=[72,51,33],msg=[['Pisau lipatmu patah saat menyentuh kulitnya. Damage: 0.','Kau menebas lagi. Tidak ada goresan sama sekali.'],['Kau berguling, tapi anginnya saja merobek bahumu.','Terlambat. Rusukmu retak kena sapuan ekornya.'],['Kau mengerahkan semuanya. Tanganmu berdarah, dia tidak bergeming.','Kau berteriak dan menghantam. Monster itu cuma memiringkan kepala.']];
     P.querySelectorAll('[data-m]').forEach(b=>b.onclick=async()=>{if(busy||n>=3)return;busy=true;sfx('slash');vib(60);$('#pT').textContent=msg[b.dataset.m][n%2];$('#pH').style.width=hp[n]+'%';n++;await wait(1500);busy=false;if(n===3)r()})});
@@ -4413,19 +4457,19 @@ const alertBox=async(title,text,btns)=>{P.innerHTML=`<div class="al"><div class=
   P.innerHTML='';await talk([D('Aku belum boleh mati. Aku mau hidup. Aku harus pulang.')]);P.className='';
   sfx('siren');let a=await alertBox('⚠ SYSTEM ALERT ⚠','Keinginan bertahan hidup terdeteksi. Anda terpilih sebagai PLAYER. Terima?','<button class="btn gold" data-a="y">TERIMA</button><button class="btn red" data-a="n">TIDAK</button>');
   if(a==='n'){P.classList.add('gl');sfx('n_error');vib([80,40,80,40,300]);await wait(1600);P.classList.remove('gl');
-    P.className='rd';P.innerHTML='<div class="al"><div class="rg">!</div><h2>⚠ PERINGATAN ⚠</h2><p></p><b id="cd"></b></div>';sfx('siren');vib([300,100,300]);
+    P.className='rd gl';P.innerHTML='<div class="al"><div class="rg">!</div><h2>⚠ PERINGATAN ⚠</h2><p></p><b id="cd"></b></div>';sfx('siren');vib([300,100,300]);
     await type(P.querySelector('p'),'PENOLAKAN DITOLAK. Jantung Anda akan berhenti. Terima, atau mati di sini.');
     let left=10,iv;const tick=()=>{$('#cd').textContent=left};tick();
     const dead=new Promise(r=>{iv=setInterval(()=>{if(document.hidden)return;left--;tick();sfx('click');vib(60);if(left<=0)r('mati')},1000)});
-    const pick=await Promise.race([dead,press('<button class="btn red" data-a="y">TERIMA</button>')]);clearInterval(iv);
+    const pick=await Promise.race([dead,press('<button class="btn red" data-a="y">TERIMA</button>')]);clearInterval(iv);P.classList.remove('gl');
     if(pick==='mati'){P.className='rd';P.innerHTML='<h2 style="color:#ff1e3c;font:900 34px Orbitron,sans-serif">KAMU MATI</h2><p class="muted">Waktu habis. Mengulang dari awal...</p>';sfx('gong');vib([800]);await wait(3500);window.__leaving=1;location.reload();return}}
   P.className='';sfx('sreveal');shake(null,true);
   await alertBox('KEBANGKITAN KEDUA','Misi wajib diberikan: push up 10 kali sebelum tengah malam. Gagal berarti hukuman.');
   P.innerHTML='';await talk([N('Pagi. Do-yun terbangun di kamarnya sendiri, tanpa satu luka pun.'),D('Cuma mimpi? Push up segala... aku mau tidur lagi.'),N('Ia tertidur sampai lewat tengah malam.')]);
   P.className='memo';sfx('siren');await alertBox('⚠ QUEST PENALTY ⚠','Misi wajib diabaikan. Anda ditarik ke Ruang Jam Pasir.');
   P.innerHTML='';await talk([D('Jam pasir raksasa? Kamarku ke mana?!'),O('Pasir akan menguburmu. Selesaikan push up untuk keluar.'),D('Oke, oke! Aku kerjakan!')]);
-  P.innerHTML='<h2 id="puN">0 / 10</h2><div id="puB" style="width:140px;height:18px;background:#e6cbb8;transition:transform .2s"></div><button class="btn gold" id="puT">PUSH UP</button>';
-  await new Promise(r=>{let n=0,busy=false;$('#puT').onclick=async()=>{if(busy||n>=10)return;busy=true;$('#puB').style.transform='translateY(26px)';sfx('click');vib(30);await wait(350);$('#puB').style.transform='';$('#puN').textContent=++n+' / 10';await wait(250);busy=false;if(n===10)r()}});
+  P.innerHTML='<div class="pu-count" id="puN" aria-live="polite">0 / 10</div><div class="pu-stage" id="puStage" role="img" aria-label="Animasi push up"><svg class="pu-svg" viewBox="0 0 280 150" aria-hidden="true"><path d="M20 121h240" stroke="#e8c89a" stroke-width="3"/><g class="pu-person" fill="none" stroke="#111016" stroke-linecap="round" stroke-linejoin="round"><circle cx="61" cy="48" r="13" fill="#17151a" stroke="#17151a"/><path d="M74 57 143 71 209 91" stroke-width="20"/><path d="m145 71 21 38 47 10" stroke-width="13"/><path d="m208 91 37 23" stroke-width="12"/><g class="pu-arms"><path d="m90 61-16 26 17 30" stroke-width="10"/><path d="m99 66 8 26-16 25" stroke-width="7"/></g><path d="m214 91 25 26m-27-3 16 10" stroke-width="7"/></g><path d="M38 129h206" stroke="#ffcc77" stroke-opacity=".5" stroke-width="2"/></svg></div><p class="muted">Tekan tombol satu kali untuk satu gerakan penuh.</p><button class="btn gold" id="puT">MULAI PUSH UP</button>';
+  await new Promise(r=>{let n=0,busy=false;const btn=$('#puT'),stage=$('#puStage'),count=$('#puN');btn.onclick=async()=>{if(busy||n>=10)return;busy=true;btn.disabled=true;stage.classList.add('down');sfx('click');vib(30);await wait(260);stage.classList.remove('down');n++;count.textContent=n+' / 10';sfx(n===10?'n_success':'click');vib(30);if(n===10){btn.textContent='SELESAI';r();return}await wait(220);btn.disabled=false;busy=false}});
   P.className='';sfx('n_success');await alertBox('SYSTEM AKTIF','Hukuman selesai. Menu Oracle dibuka. Selamat datang, Player.','<button class="btn gold" data-a="1">BUKA MENU ORACLE</button>');
   ST.proSeen=1;save();P.remove();$('#app').classList.add('on');cur='story';render(true);bootChecks();
 })();}
