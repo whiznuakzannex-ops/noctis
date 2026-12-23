@@ -6,7 +6,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
 <meta charset="UTF-8">
 <script>
 /* pencatat error: tampilkan lokasi persis supaya bisa disalin dan dilaporkan */
@@ -82,7 +83,9 @@ main{flex:1;overflow-y:auto;padding:4px 12px 90px;scrollbar-width:thin;scrollbar
 .btn:hover{box-shadow:0 0 14px var(--cglow)}
 .btn:active{transform:scale(.96)}
 .btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
-.btn.gold{border-color:var(--rS);background:linear-gradient(180deg,rgba(255,204,51,.28),rgba(255,204,51,.05));text-shadow:0 0 6px var(--rS)}
+.btn.gold{color:#fff2c4;border-color:#ffdc66;background:linear-gradient(180deg,rgba(255,204,51,.42),rgba(255,169,0,.14));box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 10px rgba(255,204,51,.12);text-shadow:0 0 7px rgba(255,204,51,.9)}
+.btn.gold:hover:not(:disabled){border-color:#ffe992;background:linear-gradient(180deg,rgba(255,219,102,.58),rgba(255,169,0,.24));box-shadow:0 0 14px rgba(255,204,51,.42),inset 0 0 12px rgba(255,230,150,.16)}
+.btn.gold:focus-visible{outline:2px solid #fff2c4;outline-offset:2px}
 .btn.red{border-color:var(--bad);background:linear-gradient(180deg,rgba(255,77,106,.25),rgba(255,77,106,.05))}
 .btn.sm{padding:5px 10px;font-size:10px}
 .btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);transform:skewX(-20deg);transition:.5s}
@@ -344,6 +347,7 @@ input[type=range]{accent-color:var(--c);width:150px}
 .ntf.success{--nc:var(--good)}.ntf.warn{--nc:var(--warn)}.ntf.error{--nc:var(--bad)}.ntf.reward{--nc:var(--rS)}.ntf.quest{--nc:#8a7dff}.ntf.level{--nc:#ffcc33}
 #modal{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.7);display:none;place-items:center;padding:20px}
 #modal.on{display:grid}
+#modal.topmost{z-index:10000}
 #modal .win{width:min(92vw,420px);animation:winOpen .55s cubic-bezier(.2,.9,.2,1)}
 #modal p{font-size:16px;text-align:center;margin-bottom:14px}
 #modal .row{justify-content:center}
@@ -1904,7 +1908,7 @@ const skMul=id=>1+(SKLV(id)-1)*.12;
 const skCost=lv=>({gold:900*lv,book:Math.ceil(lv/2)});
 const GFXP={low:{dpr:1,part:.35,bloom:.4,fps:30},med:{dpr:1.5,part:.65,bloom:.75,fps:60},high:{dpr:2,part:1,bloom:1,fps:60},ultra:{dpr:3,part:1.4,bloom:1.3,fps:60}};
 function applyGfx(){const p=GFXP[ST.set.gfx]||GFXP.high;window.GFX=Object.assign({},p,{fps:ST.set.fps30?30:p.fps,fastGlow:true})}
-const vib=ms=>{try{if(ST.set.vib!==false&&navigator.vibrate)navigator.vibrate(ms)}catch(e){}};
+const vib=ms=>{try{if(ST.set.vib!==false&&navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))navigator.vibrate(ms)}catch(e){}};
 const DBG=()=>ST.set.debug?ST.set.dbg:{};
 
 const SHOP_ORDER=Object.keys(ITEMS);
@@ -1991,10 +1995,10 @@ function notify(type,title,msg){
   const all=$('#notifs').children;if(all.length>2)all[all.length-1].remove();d.onclick=()=>d.remove();
   setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),400)},3400);
 }
-let mCb=null;
-function confirmBox(t,p,cb,yes){$('#mT').textContent=t;$('#mP').innerHTML=p;$('#mYes').textContent=yes||'YA';mCb=cb;$('#modal').classList.add('on');sfx('open')}
-$('#mYes').onclick=()=>{$('#modal').classList.remove('on');sfx('click');mCb&&mCb()};
-$('#mNo').onclick=()=>{$('#modal').classList.remove('on');sfx('close')};
+let mCb=null,mCancel=null;
+function confirmBox(t,p,cb,yes,no,topmost){$('#mT').textContent=t;$('#mP').innerHTML=p;$('#mYes').textContent=yes||'YA';mCb=cb;mCancel=no||null;$('#modal').classList.toggle('topmost',!!topmost);$('#modal').classList.add('on');sfx('open')}
+$('#mYes').onclick=()=>{const cb=mCb;mCb=mCancel=null;$('#modal').classList.remove('on','topmost');sfx('click');cb&&cb()};
+$('#mNo').onclick=()=>{const cb=mCancel;mCb=mCancel=null;$('#modal').classList.remove('on','topmost');sfx('close');cb&&cb()};
 function shake(el,big){if(!ST.set.shakeOn)return;el=el||document.body;el.classList.remove('shake','shake-big');void el.offsetWidth;el.classList.add(big?'shake-big':'shake')}
 function refreshTop(){$('#cGold').textContent=fmt(ST.gold);$('#cGem').textContent=fmt(ST.gem);$('#fName').textContent=ST.name;
   $('#bgmBtn').classList.toggle('on',!ST.set.muteBgm);$('#sfxBtn').classList.toggle('on',!ST.set.muteSfx);
@@ -4198,16 +4202,17 @@ document.addEventListener('click',e=>{if(e.target.id==='devHide'){ST.set.devUnlo
   if(e.target.id!=='verTap'||ST.set.devUnlock)return;const t=Date.now();n=t-last<1500?n+1:1;last=t;
   if(n>=7){n=0;ST.set.devUnlock=true;save();sfx('n_success');notify('success','MODE DEBUG TERBUKA','Cari bagian DEBUG MODE di Pengaturan.');render()}})}
 
-/* tombol Back Android: tutup jendela / kembali ke Status dulu, baru keluar */
-{let armed=false;const arm=()=>{if(!armed){history.pushState({noctis:1},'');armed=true}};
+/* tombol Back Android: tutup jendela / kembali ke Status dulu, lalu konfirmasi keluar */
+{let armed=false,exitPrompt=false,exitApproved=false;const arm=()=>{if(!armed&&!exitPrompt&&!exitApproved){history.pushState({noctis:1},'');armed=true}};
 addEventListener('pointerup',arm,true);
-addEventListener('popstate',()=>{armed=false;const m=document.getElementById('modal'),n=document.getElementById('m6nm');
+addEventListener('popstate',()=>{if(exitApproved){exitApproved=false;return}armed=false;const m=document.getElementById('modal'),n=document.getElementById('m6nm');
   if(m&&m.classList.contains('on'))document.getElementById('mNo').click();
   else if(n)n.remove();
   else if(B.on)notify('info','BATTLE BERLANGSUNG','Pakai tombol KABUR untuk keluar.');
   else if(cur!=='status')document.querySelector('#nav [data-t="status"]').click();
-  else{history.back();return}
-  arm()})}
+  else{exitPrompt=true;confirmBox('KELUAR GAME','Yakin ingin keluar dari game?',()=>{exitPrompt=false;exitApproved=true;history.back();setTimeout(()=>{if(document.visibilityState==='visible')exitApproved=false},500)},'KELUAR',()=>{exitPrompt=false;arm()},true);return}
+  arm()});
+arm()}
 
 </script>
 <script>
